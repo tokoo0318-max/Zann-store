@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk Home Decor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #25d366;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #1ebe5c;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <img src="produk.jpg" alt="Produk Home Decor">
+
+        <h2>Produk Home Decor Premium</h2>
+        <p>Harga: <b>Rp 150.000</b></p>
+
+        <button onclick="showForm()">Beli Sekarang</button>
+    </div>
+
+    <div class="card" id="formCard" style="display:none;">
+        <h3>Isi Data Pemesanan</h3>
+
+        <div class="form-group">
+            <label>Nama</label>
+            <input type="text" id="nama" placeholder="Nama lengkap">
+        </div>
+
+        <div class="form-group">
+            <label>Alamat</label>
+            <textarea id="alamat" rows="3" placeholder="Alamat lengkap"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Nomor WhatsApp</label>
+            <input type="text" id="wa" placeholder="Contoh: 6281234567890">
+        </div>
+
+        <button onclick="sendToWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+    </div>
+
+</div>
+
+<script>
+    function showForm() {
+        document.getElementById("formCard").style.display = "block";
+    }
+
+    function sendToWhatsApp() {
+        let nama = document.getElementById("nama").value;
+        let alamat = document.getElementById("alamat").value;
+        let wa = document.getElementById("wa").value;
+
+        if (!nama || !alamat || !wa) {
+            alert("Semua data wajib diisi.");
+            return;
+        }
+
+        let message = 
+`*PESANAN BARANG HOME DECOR*
+        
+Nama: ${nama}
+Alamat: ${alamat}
+Nomor WhatsApp: ${wa}
+
+Saya ingin melakukan pemesanan.`;
+
+        let waNumber = "6285122276728"; // Nomor tujuan toko
+
+        let waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(waLink, "_blank");
+    }
+</script>
+
+</body>
+</html>
